@@ -10,17 +10,18 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "io.github.whoscallunlock"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        // 与 Morphe 项目无关的第三方补丁包；请勿使用 Morphe 作为产品名。
+        name = "Whoscall Unlock Patches"
+        description = "Whoscall 8.50 高级版/免广告客户端解锁补丁，仅兼容 Morphe"
+        // 发布到自己的仓库后，把下面两处改成实际地址。
+        source = "https://github.com/R0bo5tudi0/whoscall-morphe-patches"
+        author = "R0bo5tudi0"
+        contact = "https://github.com/R0bo5tudi0/whoscall-morphe-patches/issues"
+        website = "https://github.com/R0bo5tudi0/whoscall-morphe-patches"
         license = "GPLv3"
     }
 }
@@ -56,6 +57,11 @@ tasks {
         argumentProviders.add(CommandLineArgumentProvider {
             listOf(patchesFile.get().asFile.absolutePath)
         })
+
+        // generatePatchesList depends on `build`, which re-runs `jar` and overwrites the .mpp
+        // with a JVM-only archive. Re-run buildAndroid afterwards so the published/local .mpp
+        // still contains classes.dex and the DEXed patch classes.
+        finalizedBy("buildAndroid")
     }
 
     // Runs D8 on every class in the patches file (the patches and all bundled dependencies)

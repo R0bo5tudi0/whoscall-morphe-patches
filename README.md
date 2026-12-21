@@ -1,150 +1,125 @@
-# 👋🧩 Morphe Patches template
+# Whoscall Unlock Patches
 
-Template repository for Morphe Patches.
+面向 [Morphe](https://github.com/MorpheApp) 的第三方补丁包（`.mpp`），为 **Whoscall 8.50** 提供客户端侧的高级版 / 免广告解锁。
 
-## ❓ About
+> 本项目是独立的第三方补丁，**与 Morphe 项目、Gogolook / Whoscall 官方均无关联**，名称中不使用 “Morphe” 作为产品名；“Morphe” 仅用于说明兼容性。本补丁包也不是独立 APK，必须配合 Morphe Manager 或 Morphe Desktop 对**原版正版 Whoscall APK** 应用补丁后使用。
 
-Patches for apps I like.
+## ✅ 兼容范围
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
-
-### How to use these patches
-
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
-
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
-</a>
-
-## 🩹 Patches list
-
-<!-- PATCHES_START -->
-
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-     
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
-
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END 
-     comment blocks entirely. -->
-
-#### A list of your patches will automatically be shown here after your first patches release is created.
-
-&nbsp;
-
-## 🚀 Getting development started
-
-To start using this template, follow these steps:
-
-1. [Setup](https://github.com/MorpheApp/morphe-documentation/blob/main/docs/morphe-development/README.md) your development environment.
-2. [Create a new repository using this template](https://github.com/new?template_name=morphe-patches-template&template_owner=MorpheApp). Select create a new repository, and **enable 'Include all branches'** 
-3. Enable "Allow GitHub Actions to create and approve pull requests" in your repo Settings > Actions > General > Workflow permissions
-4. Update the [build.gradle.kts](patches/build.gradle.kts) file (Specifically, the 
-   [group of the project](patches/build.gradle.kts#L1), and the [About](patches/build.gradle.kts#L6-L11))
-5. Update the [README.md](README.md) file to be specific of your repo, and update the links in the [issue templates](.github/ISSUE_TEMPLATE).
-6. Choose a name for your patches project. Keep in mind you must use a name that does not 
-   imply authorship by the Morphe open source project. If unsure, then simply name these
-   patches after yourself ("UserXYZ Morphe patches"). See the [NOTICE](NOTICE) for details. 
-7. (Optional): Add `patches-bundle.png` to the project if you want a custom icon to show in
-   Morphe Manager instead of your GitHub profile avatar.
-8. (Optional): Set `INCLUDE_APP_ICONS = True` in [generate_patches_readme.py](.github/scripts/generate_patches_readme.py) to show app icons in the generated patches list.
-9. (Optional): Sign your releases, so Morphe Manager refuses a release that was changed or swapped after you published it:
-   1. Run `./gradlew generateSigningKey`. It creates `morphe-signing.pub` and `morphe-signing.key`.
-   2. Commit `morphe-signing.pub`. Never commit `morphe-signing.key`, it is already ignored by git.
-   3. Add the content of `morphe-signing.key` as the `MORPHE_SIGNING_KEY` secret in your repo
-      Settings > Secrets and variables > Actions, then keep a backup of it somewhere safe and delete the file.
-
-   Every release is signed from then on. If you lose the key or it leaks, create a new one the same way;
-   users then have to confirm the new key in Morphe Manager before they get your next release.
-
-10. Set up [AI issue triage](#-ai-issue-triage), or turn it off.
-
-🎉 You are now ready to start creating patches!
-
-## 🧑‍💻 Dev usage
-
-To develop and release your Patches using this template:
-
-- **Make all changes to the `dev` branch.**
-- For local development work build your patches using the gradle task `./gradlew buildAndroid` to generate the mpp file found in `patches/build/libs/patches-*.mpp`. Apply your patches locally using Morphe Desktop tool like any other patch bundle.
-- Always use [Semantic commit](https://kapeli.com/cheat_sheets/Semantic_Commits.docset/Contents/Resources/Documents/index) messages for commits. To keep it simple use only 3 commit message types: 
-  - `feat: Added a new feature`
-  - `fix: Some problem now fixed`
-  - `chore: Random change you do not want in the user facing changelog`
-- Commits of `fix:` and `feat:` will automatically generate new pre-releases and `chore:` will not create a new release.
-- Users can apply your dev branch releases by enabling `pre-release` in Morphe Manager patch sources.
-- When your dev branch is ready, and you want a stable release, merge dev branch to main (do not squash, and only merge).
-- **Always use semantic release (release.yml)**. Do not manually upload or create releases by hand
-  because many files must be updated and release.yml handles everything.
-
-## 🤓 Tips
-- See the [patcher documentation](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/1_patcher_intro.md) for more examples of creating patches and fingerprints.
-- Do not use AI to create new release scripts. The `release.yml` here already handles everything.
-  If you need something custom with your releases then modify the existing `release.yml`
-  and `.releaserc` instead of writing everything new from scratch.
-- Do not manually edit or manually commit any generated files such as: `patches-list.json`,
-  `patches-bundle.json`, `PATCHES.md`, `CHANGELOG.md`.  These files will be automatically updated by `release.yml`.
-- Do not force push any semantic release commits as that will break all future releases.
-  If you need to fix a broken release, it's always easiest to create a new release instead of 
-  fixing an existing release.
-
-
-## 🤖 AI issue triage
-
-The [Issue triage](.github/workflows/issue_triage.yml) GitHub Action uses a free [OpenRouter](https://openrouter.ai)
-AI model to help with new issues:
-
-- It rewrites titles that do not match the issue text, as `bug:`, `feat:` or `question:`.
-- It closes issues without enough information to act on, and asks the author for the missing details.
-  When the author then edits the issue or replies, it is checked again, and reopened if there is enough
-  information. This happens at most 2 times (`MAX_RECHECKS` in [triage.js](.github/scripts/issue-triage/triage.js)).
-  Issues with logs, screenshots or other attachments are never closed.
-
-### Setup
-
-1. Create an [OpenRouter](https://openrouter.ai) account, then create an [API key](https://openrouter.ai/settings/keys).
-2. In your repo, open Settings > Secrets and variables > Actions, and add the key as a **secret** named `OPENROUTER_API_KEY`.
-3. Check that issues are enabled in Settings > General > Features.
-
-Without the key, no issue is changed and each run only logs a warning. If you do not want AI triage, turn the
-action off in the Actions tab > Issue triage > "..." menu > Disable workflow.
-
-### Options
-
-All are optional repository **variables** (Settings > Secrets and variables > Actions > Variables):
-
-| Variable | Description |
+| 项目 | 要求 |
 |---|---|
-| `OPENROUTER_MODEL` | The [model](https://openrouter.ai/models?q=free) to use. To add fallbacks, separate multiple models with commas. The default models are listed in `DEFAULT_MODELS` of [triage.js](.github/scripts/issue-triage/triage.js). |
-| `ISSUE_TRIAGE_MODE` | Set to `dry-run` to only show the planned changes in the summary of each run. The AI is still used. |
-| `ISSUE_TRIAGE_INCLUDE_MAINTAINERS` | Set to `true` to also triage issues of the repo owner, members and collaborators, which are skipped by default. Useful for testing. |
+| 应用 | Whoscall（来电识别 / 骚扰拦截） |
+| 包名 | `gogolook.callgogolook2` |
+| 版本名 | `8.50` |
+| versionCode | `85001976` |
+| minSdk | `32`（Android 12L+；与 `Constants.kt` 中 `AppTarget.minSdk` 一致） |
+| 输入文件类型 | 原版 `.apk`（universal APK，约 81 MB，未加固、未改包名） |
+| 原版 SHA-256 | `73F3207F7C5D0E51534C2E1580B73A70A37E0E6F3452829A0FB261444FDA3312` |
+| 目标框架 | Morphe Patcher 2.9.x / Morphe Manager 2.12+（模板固定 `software.morphe.patches` 2.3.1） |
 
-To triage an issue again, such as after a failed run, use Actions > Issue triage > Run workflow.
+> ⚠️ 只支持 **8.50 (85001976)**。补丁依赖该版本的混淆类名（`wv7$a`、`pc4$a` 等），任何其它版本或国内渠道包都会因指纹无法匹配而**直接报错中止**，不会产出半成品——请勿强行套用。
 
-### Limits and privacy
+## 🧩 补丁说明
 
-- OpenRouter [limits free models](https://openrouter.ai/docs/api/reference/limits) to 20 requests per minute and
-  50 per day, or 1000 per day after buying at least $10 of credits. An issue normally uses one request,
-  plus one for each time it is checked again. Failed requests are retried with the fallback models.
-- Free models come and go. If runs start to fail, set `OPENROUTER_MODEL` to another model.
-- The text of issues is sent to OpenRouter and to the provider of the model, which may log it or use it
-  for training. Your OpenRouter [privacy settings](https://openrouter.ai/settings/privacy) must allow the
-  providers of the free models.
+补丁包内只有一个默认启用的补丁：**解锁高级版**。它一次性改写最终 DEX 中的 7 个方法体（等价于对 Smali 做整方法替换），全部属于纯客户端的权益 / 功能开关判断：
 
+| # | 混淆位置 | 作用 | 改写后行为 |
+|---|---|---|---|
+| 1 | `Lwv7$a;->emit` | `IsSubscribedUseCase` 订阅状态流 | 恒定向 UI 发出 `true`（视为已订阅） |
+| 2 | `Lpc4$a;->emit` | `DefaultEntitlementRepository` 默认权益流 | 恒定发出 `true`（视为权益有效，含 `AD_FREE`） |
+| 3 | `Llv7$a;->emit` | `IsAdFreeUseCase` 免广告状态流 | 恒定发出 `true`（视为免广告） |
+| 4 | `Lej6;->invokeSuspend` | `GetPremiumFeatureEnabledUseCase` | 功能开关 `enable_sms_filter` 等恒为 `true` |
+| 5 | `Lij6;->a(...)` | `GetPremiumFeatureStatesUseCase` | 恒返回 `PremiumFeatureState(enabled=true, hint=NONE)` |
+| 6 | `La88;->b(Law5;)Z` | `LegacyPremiumUtils` 高级版权限 | 恒返回 `true` |
+| 7 | `La88;->c(Law5;)Z` | `LegacyPremiumUtils` 免广告权益 | 恒返回 `true` |
 
-<!-- The patches end tag is intentionally placed here so the first release will clean up 
-     this readme of all developer instructions above. -->
-<!-- PATCHES_END -->
+**边界说明**
 
-### 🛠️ Building locally
+- 第 1–5 项覆盖 Compose / Flow 路径，第 6–7 项覆盖旧版工具路径，最终安装包中会看到对应方法的修改。
+- 只绕过客户端开关。**依赖服务器鉴权 / 下发的功能、账号页或会员中心显示、云端同步（Room ↔ 服务器）、需要有效登录态或服务端签名的接口不在此补丁保证范围内**，可能出现界面已解锁但服务端拒绝的情况。
+- 未对任何真机 / 模拟器做运行时验证；请自行承担使用风险，并遵守所在地区法律与软件许可协议。建议仅在拥有合法账号的设备上测试。
 
-- Run `./gradlew buildAndroid`
-- The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
-- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
-  like any other patch bundle.
+## 🧪 已完成的本地验证
 
-See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
+- **构建**：`software.morphe.patches` 2.3.1 + Gradle 9.9.4 + Temurin JDK 17 完成 `:patches:buildAndroid`、`:patches:check`（AnimalSniffer Android API 26）与 `:patches:generatePatchesList`，全部 `BUILD SUCCESSFUL`。
+- **产物** `patches/build/libs/patches-1.0.0.mpp`：39,833 字节，SHA-256 `92a9891019f73ea7eb4c24d89bdaf430aa60ef74eed22f1b43ae6249562a9224`；ZIP 内含 `classes.dex`（25,312 字节，D8 输出的补丁类）、`META-INF/morphe/patch-classes` 索引（`max-class-file-version=55`）与 `MANIFEST.MF`（`Patcher-Version: 2.9.0`）。本地未配置 `MORPHE_SIGNING_KEY`，因此**未签名**（无 `MorpheSig1` 签名尾）。
+- **实际打补丁**：用官方 **Morphe Desktop 2.8.0**（`morphe-desktop-2.8.0-all.jar`，Temurin JDK 21）执行
+  `java -jar morphe-desktop-2.8.0-all.jar patch -p patches-1.0.0.mpp --validate -o out.apk Whoscall.apk`
+  对原始 `Whoscall.apk` 的副本打补丁：退出码 0，`result.json` 为 `"success":true`、`"appliedPatches":["解锁高级版"]`、`"failedPatches":[]`，PATCHING / REBUILDING / SIGNING 三步全部成功；`--validate` 模式下 7 个指纹均唯一匹配，无告警。日志显示 `Changed 6 of 80705 classes`（`a88` 一个类内含 `b`、`c` 两个被改方法），产出 1 个新 DEX，共 8 个 DEX。
+- **成品静态复检**：对 Morphe 的输出 APK 再 `apktool d -r` 反汇编，确认下列 7 个方法已是上表的补丁后方法体（3 个 Flow 收集器恒 `emit(Boolean.TRUE)`；`ej6.invokeSuspend` 直接返回 `Boolean.TRUE`；`ij6.a` 返回 `new z4b(true, y4b.a)`；`a88.b` / `a88.c` 恒返回 `1`，`@NotNull` 参数注解保留）。
+- **签名**：Morphe 默认签名者 `CN=Morphe`（RSA 4096）重签输出 APK，`apksigner verify --verbose` 结果 `Verifies`（v2: true），1 个签名者；与官方原版签名不同，安装前需卸载原版或处理签名冲突。
+- 尚未在 Morphe Manager 图形界面或 Android 真机/模拟器上实测（本机无设备）；提示文案、分支名等以模板为准。
 
-## 📜 License
+## 📥 使用方式
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+### 方式 A：作为自定义源添加（发布到 GitHub 后）
+
+1. 把本仓库推送到你的 GitHub（见下方“发布”），并打一个 `v*` 标签或按模板的 semantic-release 流程产出 release。
+2. 在 Morphe Manager 的“补丁源 / Patch sources”中通过仓库地址添加，或把发布页中的 `.mpp` / `patches-bundle.json` 源配置给 Manager。
+3. 选中 **Whoscall 8.50** 原版 APK → 勾选 **解锁高级版** → 打补丁并安装。
+
+> 首次发布前请把 `patches/build.gradle.kts` 中的 `source`、`author`、`contact`、`website` 占位符改成你自己的仓库信息。
+
+### 方式 B：使用已构建好的 `.mpp`
+
+1. 在 Morphe Manager 中将 `patches\build\libs\patches-1.0.0.mpp` 作为本地补丁包 / 自定义源导入（或在 Morphe Desktop 中选择 Patches → 加载本地 `.mpp`）。
+2. 选择原版 `Whoscall.apk` 应用补丁，得到已重签名的 patched APK 后安装（需先卸载原版或确保签名冲突已处理）。
+
+## 🛠️ 本地构建
+
+环境要求：JDK 17 或 21、可访问 Maven Central / Google / Gradle Plugin Portal（首次构建会下载 Gradle 9.9.4 及依赖）。
+
+```powershell
+# 在仓库根目录（JDK 17 或 21 均可；本次实测用 JDK 17）
+.\gradlew.bat :patches:buildAndroid --no-daemon
+```
+
+> 如果 `gradlew` 首次下载 `gradle-9.9.4-bin.zip` 时卡住（本机实测 wrapper 下载停在 0 字节），可手动下载并解压该发行版（官方 SHA-256 `b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b`），然后直接执行 `gradle-9.9.4\bin\gradle.bat :patches:buildAndroid --no-daemon`。本仓库产出的 `.mpp` 就是这样构建的。
+
+输出：
+
+- `patches\build\libs\patches-1.0.0.mpp` —— 补丁包本体（JAR/ZIP 容器，内含 DEX 化的补丁类与 `META-INF/morphe/patch-classes` 索引）。
+- 构建过程同时执行 Android API 26 兼容性检查（AnimalSniffer）。
+
+其它任务：
+
+```powershell
+.\gradlew.bat :patches:generatePatchesList   # 重新生成 patches-list.json（补丁清单）
+.\gradlew.bat :patches:generateSigningKey    # 可选：生成本地签名密钥 morphe-signing.key / .pub
+```
+
+### 本地签名（可选）
+
+模板支持 Ed25519 签名：运行 `generateSigningKey` 生成 `morphe-signing.key`（已在 `.gitignore` 中，**切勿提交**）与 `morphe-signing.pub`；CI 发布时通过环境变量 `MORPHE_SIGNING_KEY` 读取私钥为 `.mpp` 追加签名。未配置签名时本地构建产物不带签名，仅适合自用测试。
+
+## 🚀 发布与更新
+
+- 仓库保留模板的 `.releaserc` 与 `.github/workflows/release.yml`，通过 semantic-release 自动更新版本、生成 `patches-list.json` / `PATCHES.md` 并上传 `patches-*.mpp`。
+- 用户把本仓库添加为补丁源后，Morphe Manager 会随 release 检查更新；新版本号、新补丁点只需改 `patches/src/main/kotlin/io/github/whoscallunlock/patches/`。
+- 适配新 Whoscall 版本：重新反编译 → 找到对应 7 个方法 → 更新 `Fingerprints.kt` 中的 `definingClass` 与方法签名、`Constants.kt` 中的版本/`versionCode` → 重新构建并在 Morphe Desktop / Manager 中实测。
+
+## 🗂️ 项目结构
+
+```
+whoscall-morphe-patches/
+├─ settings.gradle.kts            # 根项目名 whoscall-morphe-patches；引入 software.morphe.patches 2.3.1
+├─ patches/build.gradle.kts       # 补丁包元数据（about）、Morphe 插件与 D8/Android 检查任务
+├─ patches/src/main/kotlin/
+│  ├─ util/PatchListGenerator.kt  # 模板自带：生成 patches-list.json
+│  └─ io/github/whoscallunlock/patches/
+│     ├─ shared/Constants.kt      # 包名 / 版本兼容声明（Compatibility）
+│     └─ whoscall/
+│        ├─ Fingerprints.kt       # 7 个混淆方法的精确指纹
+│        └─ WhoscallUnlockPatch.kt# 补丁定义与 smali 方法体替换
+├─ patches-list.json              # 补丁清单（由发布流程 / generatePatchesList 更新）
+├─ .releaserc / package.json      # semantic-release 发布配置
+├─ .github/workflows/release.yml  # 自动发布 + 构建来源证明
+├─ LICENSE                        # GNU GPL v3.0
+└─ NOTICE                         # 模板附带的上游声明（保留）
+```
+
+## 📄 许可与致谢
+
+- 基于 [MorpheApp/morphe-patches-template](https://github.com/MorpheApp/morphe-patches-template) 模板构建，遵循 **GNU General Public License v3.0**（见 [LICENSE](LICENSE)），并保留模板 [NOTICE](NOTICE) 中的署名与限制条款。
+- 补丁原理与实现思路来自本仓库外层的 Whoscall 8.50 解锁补丁（Smali 级方法替换，最终效果一致），移植为 Morphe Patcher 的 Kotlin 补丁 DSL。
+- Whoscall 及相关商标归 Gogolook 所有。
